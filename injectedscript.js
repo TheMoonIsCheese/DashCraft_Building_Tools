@@ -30,16 +30,6 @@
         row.classList.toggle("active", jsonEditor.public.force);
       }
     },
-    linkCps: {
-      linkAll: false,
-      reset: (row) => {
-        row.classList.toggle("active", jsonEditor.linkCps.linkAll);
-      },
-      toggle: (row) => {
-        jsonEditor.linkCps.linkAll = !jsonEditor.linkCps.linkAll;
-        row.classList.toggle("active", jsonEditor.linkCps.linkAll);
-      }
-    },
     forceNew: {
       row: null,
       value: false,
@@ -184,9 +174,6 @@
     if (jsonEditor.public.force) {
       json.isPublic = true;
     }
-    if (jsonEditor.linkCps.linkAll && Array.isArray(json.trackPieces)) {
-      json.computedLinkedCheckpoints = [json.trackPieces.map((piece) => piece.uid)];
-    }
 
     const storedData = jsonEditor.trackData.stored;
     if (jsonEditor.trackData.override && storedData) {
@@ -214,6 +201,7 @@
         json.screenshotCameraPosition = storedData.screenshotCameraPosition;
       }
     }
+
     return json;
   }
 
@@ -222,7 +210,7 @@
   }
 
   function hasActiveOverride() {
-    return jsonEditor.public.force || jsonEditor.trackData.override || jsonEditor.linkCps.linkAll;
+    return jsonEditor.public.force || jsonEditor.trackData.override;
   }
 
   // ==========================================
@@ -297,7 +285,6 @@
         pointer-events: none;
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       }
-
       #dcOverriderCard {
         position: absolute;
         top: 20px;
@@ -315,13 +302,11 @@
         transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
                     transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
       }
-
       #dcOverriderCard.dc-hidden {
         opacity: 0;
         transform: translateY(-18px) scale(0.97);
         pointer-events: none;
       }
-
       .dc-header {
         display: flex;
         align-items: center;
@@ -330,13 +315,11 @@
         background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.16));
         border-bottom: 1px solid rgba(148, 163, 184, 0.14);
       }
-
       .dc-title-wrap {
         display: flex;
         align-items: center;
         gap: 9px;
       }
-
       .dc-logo-dot {
         width: 9px;
         height: 9px;
@@ -344,14 +327,12 @@
         background: #38bdf8;
         box-shadow: 0 0 10px #38bdf8;
       }
-
       .dc-title {
         font-size: 13px;
         font-weight: 700;
         letter-spacing: 0.3px;
         color: #f8fafc;
       }
-
       .dc-kbd {
         font-size: 10px;
         font-weight: 600;
@@ -361,14 +342,12 @@
         border-radius: 6px;
         padding: 2px 6px;
       }
-
       .dc-body {
         padding: 12px 14px 14px;
         display: flex;
         flex-direction: column;
         gap: 8px;
       }
-
       .dc-row {
         display: flex;
         align-items: center;
@@ -381,38 +360,31 @@
         user-select: none;
         transition: background 0.15s ease, border-color 0.15s ease;
       }
-
       .dc-row:hover {
         background: rgba(30, 41, 59, 0.8);
         border-color: rgba(148, 163, 184, 0.16);
       }
-
       .dc-row.active {
         background: rgba(14, 165, 233, 0.12);
         border-color: rgba(56, 189, 248, 0.35);
       }
-
       .dc-row-text {
         display: flex;
         flex-direction: column;
         gap: 2px;
       }
-
       .dc-row-title {
         font-size: 12px;
         font-weight: 600;
         color: #e2e8f0;
       }
-
       .dc-row.active .dc-row-title {
         color: #7dd3fc;
       }
-
       .dc-row-sub {
         font-size: 10px;
         color: #64748b;
       }
-
       .dc-switch {
         width: 34px;
         height: 19px;
@@ -423,7 +395,6 @@
         transition: background 0.2s ease;
         flex-shrink: 0;
       }
-
       .dc-knob {
         width: 15px;
         height: 15px;
@@ -431,42 +402,35 @@
         background: #cbd5e1;
         transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease;
       }
-
       .dc-row.active .dc-switch {
         background: #0ea5e9;
       }
-
       .dc-row.active .dc-knob {
         transform: translateX(15px);
         background: #ffffff;
       }
-
       .dc-divider {
         height: 1px;
         background: rgba(148, 163, 184, 0.12);
         margin: 2px 0;
       }
-
       .dc-input-section {
         display: flex;
         flex-direction: column;
         gap: 6px;
         margin-top: 2px;
       }
-
       .dc-input-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
         padding: 0 2px;
       }
-
       .dc-input-label {
         font-size: 11px;
         font-weight: 600;
         color: #94a3b8;
       }
-
       .dc-status-pill {
         font-size: 10px;
         font-weight: 600;
@@ -475,28 +439,23 @@
         background: rgba(51, 65, 85, 0.7);
         color: #94a3b8;
       }
-
       .dc-status-pill[data-state="valid"] {
         background: rgba(16, 185, 129, 0.18);
         color: #34d399;
       }
-
       .dc-status-pill[data-state="invalid"] {
         background: rgba(244, 63, 94, 0.18);
         color: #fb7185;
       }
-
       .dc-status-pill[data-state="loading"] {
         background: rgba(245, 158, 11, 0.18);
         color: #fbbf24;
       }
-
       .dc-input-wrap {
         position: relative;
         display: flex;
         align-items: center;
       }
-
       .dc-input {
         width: 100%;
         box-sizing: border-box;
@@ -509,20 +468,16 @@
         outline: none;
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
       }
-
       .dc-input::placeholder {
         color: #475569;
       }
-
       .dc-input:focus {
         border-color: #38bdf8;
         box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
       }
-
       .dc-input-wrap[data-status="valid"] .dc-input {
         border-color: rgba(52, 211, 153, 0.6);
       }
-
       .dc-input-wrap[data-status="invalid"] .dc-input {
         border-color: rgba(251, 113, 133, 0.6);
       }
@@ -560,10 +515,7 @@
       createToggleRow("Force Public", "Publish track immediately", jsonEditor.public.reset, jsonEditor.public.toggle)
     );
     body.appendChild(
-      createToggleRow("Link Checkpoints", "Combine all CPs into one ring", jsonEditor.linkCps.reset, jsonEditor.linkCps.toggle)
-    );
-    body.appendChild(
-      createToggleRow("Force New Track", "Block next save request", jsonEditor.forceNew.reset, jsonEditor.forceNew.toggle)
+      createToggleRow("Force New Track", "Save as a new track copy", jsonEditor.forceNew.reset, jsonEditor.forceNew.toggle)
     );
 
     const divider = document.createElement("div");
@@ -616,19 +568,24 @@
     initModUI();
   }
 
-  // ==========================================
+// ==========================================
   // 3. FETCH & XHR SAVE INTERCEPTORS
   // ==========================================
+  function rewriteAsNewTrackUrl(url) {
+    return url.replace(/(api\.dashcraft\.io\/(?:tracks|trackv2))\/(?:update\/)?[0-9a-f]{24}/i, "$1");
+  }
+
   window.fetch = async (input, options = {}) => {
     const url = typeof input === "string" ? input : input?.url || "";
     const method = (options.method || (input instanceof Request ? input.method : "GET")).toUpperCase();
 
     if ((method === "POST" || method === "PUT" || method === "PATCH") && isRemakeTrackSaveUrl(url)) {
-      if (jsonEditor.forceNew.value) {
+      const isForceNew = jsonEditor.forceNew.value;
+      if (isForceNew) {
         jsonEditor.forceNew.toggle();
-        return new Response("");
       }
-      if (hasActiveOverride()) {
+
+      if (hasActiveOverride() || isForceNew) {
         try {
           let body = options.body;
           if (!body && input instanceof Request) {
@@ -636,16 +593,43 @@
           }
 
           if (typeof body === "string") {
-            const json = JSON.parse(body);
+            let json = JSON.parse(body);
             if (json && Array.isArray(json.trackPieces)) {
-              const newBody = JSON.stringify(applyEditorOverrides(json));
-              if (input instanceof Request) {
-                input = new Request(input, { body: newBody });
-              } else {
-                options = { ...options, body: newBody };
+              if (hasActiveOverride()) {
+                json = applyEditorOverrides(json);
               }
-              updateStatusBadge("Saved override!", "valid");
-              console.log("[DashCraft Overrider] Overrode fetch save payload!");
+
+              let targetUrl = url;
+              let targetMethod = method;
+
+              if (isForceNew) {
+                delete json._id;
+                targetUrl = rewriteAsNewTrackUrl(url);
+                targetMethod = "POST";
+                updateStatusBadge("Created new track!", "valid");
+                console.log("[DashCraft Overrider] Forced new track creation via POST:", targetUrl);
+              } else {
+                updateStatusBadge("Saved override!", "valid");
+                console.log("[DashCraft Overrider] Overrode fetch save payload!");
+              }
+
+              const newBody = JSON.stringify(json);
+              if (input instanceof Request) {
+                input = new Request(targetUrl, {
+                  method: targetMethod,
+                  headers: input.headers,
+                  body: newBody,
+                  mode: input.mode,
+                  credentials: input.credentials,
+                  cache: input.cache,
+                  redirect: input.redirect,
+                  referrer: input.referrer,
+                  integrity: input.integrity
+                });
+              } else {
+                input = targetUrl;
+                options = { ...options, method: targetMethod, body: newBody };
+              }
             }
           }
         } catch (err) {
@@ -655,6 +639,7 @@
     }
 
     const response = await realFetch(input, options);
+
     if (/cdn\.dashcraft\.io\/v2\/prod\/track\/[0-9a-f]{24}\.json/i.test(url)) {
       response
         .clone()
@@ -669,31 +654,45 @@
   XMLHttpRequest.prototype.open = function (method, url) {
     this._dcMethod = (method || "GET").toUpperCase();
     this._dcUrl = typeof url === "string" ? url : String(url || "");
+
+    const isMutating = this._dcMethod === "POST" || this._dcMethod === "PUT" || this._dcMethod === "PATCH";
+    if (isMutating && isRemakeTrackSaveUrl(this._dcUrl) && jsonEditor.forceNew.value) {
+      this._dcForceNew = true;
+      jsonEditor.forceNew.toggle();
+      arguments[0] = "POST";
+      arguments[1] = rewriteAsNewTrackUrl(this._dcUrl);
+    } else {
+      this._dcForceNew = false;
+    }
+
     return realXhrOpen.apply(this, arguments);
   };
 
   XMLHttpRequest.prototype.send = function (body) {
     const isMutating = this._dcMethod === "POST" || this._dcMethod === "PUT" || this._dcMethod === "PATCH";
-
-    if (isMutating && isRemakeTrackSaveUrl(this._dcUrl) && hasActiveOverride()) {
-      if (jsonEditor.forceNew.value) {
-        jsonEditor.forceNew.toggle();
-        return;
-      }
+    if (isMutating && isRemakeTrackSaveUrl(this._dcUrl) && (hasActiveOverride() || this._dcForceNew)) {
       if (typeof body === "string") {
         try {
-          const json = JSON.parse(body);
+          let json = JSON.parse(body);
           if (json && Array.isArray(json.trackPieces)) {
-            body = JSON.stringify(applyEditorOverrides(json));
-            updateStatusBadge("Saved override!", "valid");
-            console.log("[DashCraft Overrider] Overrode XHR save payload!");
+            if (hasActiveOverride()) {
+              json = applyEditorOverrides(json);
+            }
+            if (this._dcForceNew) {
+              delete json._id;
+              updateStatusBadge("Created new track!", "valid");
+              console.log("[DashCraft Overrider] Forced new track creation via XHR POST!");
+            } else {
+              updateStatusBadge("Saved override!", "valid");
+              console.log("[DashCraft Overrider] Overrode XHR save payload!");
+            }
+            body = JSON.stringify(json);
           }
         } catch (err) {
           console.warn("[DashCraft Overrider] XHR override failed:", err);
         }
       }
     }
-
     return realXhrSend.call(this, body);
   };
 })();
